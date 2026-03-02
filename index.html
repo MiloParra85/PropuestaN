@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Una pregunta bonita 💌</title>
+  <style>
+    :root{
+      --bg1:#ffdde1;
+      --bg2:#ee9ca7;
+      --bg3:#a18cd1;
+      --card:rgba(255,255,255,.18);
+      --stroke:rgba(255,255,255,.35);
+      --text:#1f1f2a;
+      --muted:rgba(31,31,42,.7);
+      --yes1:#12c2e9;
+      --yes2:#c471ed;
+      --yes3:#f64f59;
+      --no:#ffffff;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      display:grid;
+      place-items:center;
+      background:
+        radial-gradient(1200px 900px at 10% 10%, rgba(255,255,255,.55), transparent 55%),
+        radial-gradient(900px 700px at 90% 30%, rgba(255,255,255,.35), transparent 60%),
+        linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+      overflow:hidden;
+    }
+
+    /* corazones flotando */
+    .hearts{
+      position:fixed; inset:0;
+      pointer-events:none;
+      opacity:.65;
+      filter: blur(.2px);
+    }
+    .heart{
+      position:absolute;
+      width:14px; height:14px;
+      background: rgba(255,255,255,.8);
+      transform: rotate(45deg);
+      border-radius: 4px;
+      animation: floatUp linear infinite;
+      box-shadow: 0 10px 25px rgba(0,0,0,.08);
+    }
+    .heart:before,.heart:after{
+      content:"";
+      position:absolute;
+      width:14px; height:14px;
+      background: rgba(255,255,255,.8);
+      border-radius: 50%;
+    }
+    .heart:before{ left:-7px; top:0; }
+    .heart:after{ top:-7px; left:0; }
+
+    @keyframes floatUp{
+      from{ transform: translateY(110vh) rotate(45deg); opacity:0; }
+      10%{ opacity:.9; }
+      to{ transform: translateY(-15vh) rotate(45deg); opacity:0; }
+    }
+
+    .wrap{
+      width:min(92vw, 520px);
+      padding:16px;
+    }
+
+    .card{
+      position:relative;
+      padding:28px 22px 22px;
+      border-radius: 26px;
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 20px 60px rgba(0,0,0,.14);
+      overflow:hidden;
+    }
+
+    .shine{
+      position:absolute;
+      inset:-40%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.65), transparent 45%);
+      transform: rotate(12deg);
+      opacity:.6;
+      pointer-events:none;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      background: rgba(255,255,255,.22);
+      border: 1px solid rgba(255,255,255,.35);
+      font-size: 13px;
+      color: rgba(31,31,42,.85);
+      letter-spacing:.2px;
+    }
+
+    h1{
+      margin:14px 0 8px;
+      font-size: 28px;
+      line-height:1.15;
+      letter-spacing:-.3px;
+    }
+
+    p{
+      margin: 0 0 12px;
+      color: var(--muted);
+      line-height:1.45;
+      font-size: 15.5px;
+    }
+
+    .question{
+      margin-top: 14px;
+      padding: 14px 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.18);
+      border: 1px solid rgba(255,255,255,.28);
+    }
+
+    .question h2{
+      margin:0 0 10px;
+      font-size: 20px;
+      color: rgba(31,31,42,.95);
+    }
+
+    .btns{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top: 10px;
+    }
+
+    button{
+      border:0;
+      cursor:pointer;
+      padding: 12px 14px;
+      border-radius: 16px;
+      font-size: 16px;
+      font-weight: 650;
+      letter-spacing:.1px;
+      transition: transform .12s ease, filter .12s ease, box-shadow .12s ease;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      user-select:none;
+    }
+
+    button:active{ transform: scale(.98); }
+
+    .yes{
+      flex: 1 1 180px;
+      color:white;
+      background: linear-gradient(90deg, var(--yes1), var(--yes2), var(--yes3));
+      box-shadow: 0 16px 35px rgba(0,0,0,.16);
+    }
+    .yes:hover{ filter: brightness(1.05); transform: translateY(-1px); }
+
+    .talk{
+      flex: 1 1 180px;
+      color: rgba(31,31,42,.92);
+      background: rgba(255,255,255,.75);
+      border: 1px solid rgba(255,255,255,.55);
+      box-shadow: 0 12px 24px rgba(0,0,0,.08);
+    }
+    .talk:hover{ filter: brightness(1.02); transform: translateY(-1px); }
+
+    .footer{
+      margin-top: 14px;
+      font-size: 12.8px;
+      color: rgba(31,31,42,.65);
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .msg{
+      margin-top: 14px;
+      padding: 14px 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.20);
+      border: 1px solid rgba(255,255,255,.28);
+      display:none;
+      animation: pop .35s ease both;
+    }
+
+    @keyframes pop{
+      from{ transform: translateY(8px); opacity:0; }
+      to{ transform: translateY(0); opacity:1; }
+    }
+
+    .big{
+      font-size: 16px;
+      color: rgba(31,31,42,.92);
+      margin:0;
+    }
+
+    .tiny{
+      font-size: 13px;
+      color: rgba(31,31,42,.70);
+      margin: 6px 0 0;
+      line-height:1.4;
+    }
+
+    .pulse{
+      animation: pulse .9s ease infinite;
+    }
+    @keyframes pulse{
+      0%,100%{ box-shadow: 0 16px 35px rgba(0,0,0,.16); }
+      50%{ box-shadow: 0 22px 50px rgba(0,0,0,.22); }
+    }
+
+    /* confetti simple */
+    .confetti{
+      position:fixed; inset:0;
+      pointer-events:none;
+      display:none;
+    }
+    .confetti span{
+      position:absolute;
+      width:10px; height:16px;
+      background: rgba(255,255,255,.9);
+      border-radius: 4px;
+      animation: fall 1.5s ease forwards;
+      box-shadow: 0 12px 20px rgba(0,0,0,.10);
+    }
+    @keyframes fall{
+      from{ transform: translateY(-10vh) rotate(0deg); opacity:1; }
+      to{ transform: translateY(110vh) rotate(480deg); opacity:0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+  <div class="confetti" id="confetti"></div>
+
+  <div class="wrap">
+    <div class="card">
+      <div class="shine"></div>
+
+      <span class="badge">💌 Mensajito especial</span>
+
+      <h1>Hey… tengo una pregunta bonita</h1>
+      <p>
+        Me gusta hablar contigo, me haces los días más bonitos, me haces sonreír y siento que esto es algo lindo.
+        No quiero correr ni incomodarte; pero me encantas.
+      </p>
+
+      <div class="question">
+        <h2>¿Quieres ser mi novia? 🫶</h2>
+
+        <div class="btns">
+          <button class="yes pulse" id="btnYes" onclick="sayYes()">Sí, quiero 💖</button>
+          <button class="talk" onclick="talk()">Hablemos 🫧</button>
+        </div>
+      </div>
+
+      <div class="msg" id="msg">
+        <p class="big" id="msgBig"></p>
+        <p class="tiny" id="msgTiny"></p>
+      </div>
+
+      <div class="footer">
+        <span>✨ Hecho con cariño, de Tu Milo:3 </span>
+        <span>🛡️ Eres la mejor</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // crear corazones flotando
+    const hearts = document.getElementById("hearts");
+    for (let i=0; i<18; i++){
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.style.left = Math.random()*100 + "vw";
+      h.style.animationDuration = (6 + Math.random()*7) + "s";
+      h.style.animationDelay = (Math.random()*-8) + "s";
+      h.style.opacity = (0.35 + Math.random()*0.55).toFixed(2);
+      h.style.transform = `rotate(45deg) scale(${0.6 + Math.random()*1.2})`;
+      hearts.appendChild(h);
+    }
+
+    function showMessage(big, tiny){
+      const box = document.getElementById("msg");
+      document.getElementById("msgBig").textContent = big;
+      document.getElementById("msgTiny").textContent = tiny;
+      box.style.display = "block";
+      box.scrollIntoView({behavior:"smooth", block:"center"});
+    }
+
+    function confettiBurst(){
+      const wrap = document.getElementById("confetti");
+      wrap.innerHTML = "";
+      wrap.style.display = "block";
+
+      // 60 piezas
+      for(let i=0;i<60;i++){
+        const s = document.createElement("span");
+        s.style.left = Math.random()*100 + "vw";
+        s.style.top = (-10 - Math.random()*30) + "vh";
+        s.style.transform = `rotate(${Math.random()*180}deg)`;
+        s.style.animationDelay = (Math.random()*0.15) + "s";
+        s.style.opacity = (0.7 + Math.random()*0.3).toFixed(2);
+
+        // variación suave
+        const w = 6 + Math.random()*8;
+        const h = 10 + Math.random()*14;
+        s.style.width = w + "px";
+        s.style.height = h + "px";
+
+        wrap.appendChild(s);
+      }
+
+      setTimeout(()=>{ wrap.style.display="none"; }, 1700);
+    }
+
+    function sayYes(){
+      confettiBurst();
+      const btn = document.getElementById("btnYes");
+      btn.classList.remove("pulse");
+      btn.textContent = "Aaaa 💞";
+      showMessage(
+        "Me hiciste muy feliz 😭💛",
+        "Prometo cuidarte bonito, incluso a distancia."
+      );
+    }
+
+    function talk(){
+      showMessage(
+        "Perfecto, hablemos 🫶",
+        "Lo importante es que te sientas cómoda, dime cómo te sientes."
+      );
+    }
+  </script>
+</body>
+</html>
